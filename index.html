@@ -88,6 +88,10 @@ textarea.in{min-height:80px;resize:vertical}
   .row .c2,.row .c3{grid-column:1} .row .pr{grid-column:2;grid-row:1} .row .act{grid-column:2;grid-row:2 / span 2}
   .head{display:none}
 }
+@media print{ @page{margin:.4in} html,body{background:#fff!important;color:#111!important}
+  body.printRep header, body.printRep .tabs, body.printRep #err, body.printRep .toast, body.printRep #veil, body.printRep #lock{display:none!important}
+  body.printRep .wrap{max-width:none;padding:0;margin:0} }
+#repView .drp-ctl input{background:#fff;color:#111}
 </style></head><body>
 <div class="wrap">
   <header>
@@ -265,8 +269,10 @@ C736.15 1011.32 736.02 1006.1 734.5 1001Z"/></svg>
     <button class="btn ghost sm" onclick="lock('Locked. Enter the PIN to unlock.')">🔒 Lock App</button>
   </header>
   <div id="err"></div>
-  <div class="tabs"><button id="tabC" class="on" onclick="setTab('c')">Customers</button><button id="tabR" onclick="setTab('r')">🚚 Current Route</button></div>
+  <div class="tabs"><button id="tabC" class="on" onclick="setTab('c')">Customers</button><button id="tabR" onclick="setTab('r')">🚚 Current Route</button><button id="tabD" onclick="setTab('d')">🧾 Daily Report</button></div>
   <div id="routeView" style="display:none"></div>
+  <div id="repView" style="display:none"><div class="drp-ctl"><b>Day</b><input type="date" id="rDay" onchange="RDAY=this.value;render()">
+    <button class="btn ghost sm" onclick="RDAY=todayStr();render()">Today</button><button class="btn or sm" onclick="window.print()">🖨 Print</button></div><div id="repBody"></div></div>
   <div id="custView">
   <div class="stats" id="stats"></div>
   <div class="bar">
