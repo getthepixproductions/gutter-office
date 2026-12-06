@@ -269,7 +269,8 @@ C736.15 1011.32 736.02 1006.1 734.5 1001Z"/></svg>
     <button class="btn ghost sm" onclick="lock('Locked. Enter the PIN to unlock.')">🔒 Lock App</button>
   </header>
   <div id="err"></div>
-  <div class="tabs"><button id="tabC" class="on" onclick="setTab('c')">Customers</button><button id="tabR" onclick="setTab('r')">🚚 Current Route</button><button id="tabD" onclick="setTab('d')">🧾 Daily Report</button></div>
+  <div class="tabs"><button id="tabC" class="on" onclick="setTab('c')">Customers</button><button id="tabR" onclick="setTab('r')">🚚 Current Route</button><button id="tabD" onclick="setTab('d')">🧾 Daily Report</button><button id="tabT" onclick="setTab('t')">⏱ Time</button></div>
+  <div id="timeView" style="display:none"></div>
   <div id="routeView" style="display:none"></div>
   <div id="repView" style="display:none"><div class="drp-ctl"><b>Day</b><input type="date" id="rDay" onchange="RDAY=this.value;render()">
     <button class="btn ghost sm" onclick="RDAY=todayStr();render()">Today</button><button class="btn or sm" onclick="window.print()">🖨 Print</button></div><div id="repBody"></div></div>
