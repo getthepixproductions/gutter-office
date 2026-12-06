@@ -61,6 +61,23 @@ h1{margin:0;font-size:26px;line-height:1.1} h1 span{color:var(--orange)}
 .omPin.rush .omIc{border-color:#ff3b4e;color:#ff3b4e;box-shadow:0 0 14px -1px #ff3b4e}
 .omRing{position:absolute;left:50%;top:16px;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;border:3px solid #ff3b4e;animation:omRing 1.6s ease-out infinite;pointer-events:none}@keyframes omRing{from{transform:scale(1);opacity:.9}to{transform:scale(2.1);opacity:0}}
 .omFace{position:absolute;left:-13px;top:-15px;width:26px;height:26px;animation:omBob .5s ease-in-out infinite alternate;pointer-events:none;z-index:2}.omFace img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6));animation:omSw .9s steps(1) infinite reverse}.omFace img.f2{animation:omSw .9s steps(1) infinite}
+#omMap .ic{--sz:38px;width:var(--sz);height:var(--sz);flex:none;border-radius:50%;display:grid;place-items:center;background:#120e30;border:2.5px solid currentColor;box-shadow:0 0 12px -2px currentColor, inset 0 0 8px -3px currentColor;position:relative}
+#omMap .ic svg{width:60%;height:60%}#omMap .ic.ph img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+#omMap .s-est{color:#d17bff}#omMap .ic.estx{font-weight:800;font-size:calc(var(--sz) * .3);letter-spacing:-.04em;line-height:1}
+#omMap .s-svc{color:#2ee6c9}#omMap .s-todo{color:#ff8a3d}#omMap .s-billed{color:#ffc94a}#omMap .s-paid{color:#4fd18b}#omMap .s-free{color:#4fc8ff}#omMap .s-unknown{color:#ff5fd2}#omMap .s-none{color:#8d87bf}#omMap .s-dwd{color:#e8b27a}
+#omMap .ic .dot{position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:#ff4d5e;border:2px solid #120e30;box-shadow:0 0 8px #ff4d5e}
+#omMap .pin{cursor:pointer}#omMap .pinIn{position:relative;transform:scale(var(--pz,1));transition:transform .18s ease-out}
+#omMap .pin.sel{z-index:9!important}#omMap .pin.sel .pinIn{transform:scale(calc(var(--pz,1) * 1.3))}#omMap .pin.sel .ic{animation:omPulse 1.1s ease-in-out infinite}
+@keyframes omPulse{50%{box-shadow:0 0 26px 4px currentColor, inset 0 0 8px -3px currentColor}}
+#omMap .pin.done{opacity:.25}#omMap .pin.done.sel{opacity:1}#omMap .pin.dwd .pinIn > .ic{opacity:.5;filter:grayscale(.7)}
+#omMap .pin .dwdTag{position:absolute;left:50%;top:-12px;transform:translateX(-50%);background:#e8b27a;color:#2a1a08;font-size:10px;font-weight:800;padding:1px 5px;border-radius:4px;letter-spacing:.5px}
+#omMap .pin .num{position:absolute;left:-8px;top:-8px;background:#ffc94a;color:#2a0f00;font-weight:800;font-size:12px;min-width:22px;height:22px;border-radius:99px;display:grid;place-items:center;border:2px solid #120e30}
+#omMap .pin .lbl{display:none;position:absolute;top:42px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:600;background:rgba(15,12,38,.85);padding:1px 7px;border-radius:99px;color:#f3efff;pointer-events:none}
+#omMap.omNames .pin .lbl,#omMap .pin.sel .lbl{display:block}
+#omMap .pin.rush .pinIn > .ic{border-color:#ff3b4e!important;color:#ff3b4e;box-shadow:0 0 14px -1px #ff3b4e}
+#omMap .rring{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:3px solid #ff3b4e;animation:omRing 1.6s ease-out infinite;pointer-events:none}
+#omMap .rface{position:absolute;left:-14px;top:-17px;width:30px;height:30px;animation:omBob .5s ease-in-out infinite alternate;z-index:3;pointer-events:none}
+#omMap .rface img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6));animation:omSw .9s steps(1) infinite reverse}#omMap .rface img.f2{animation:omSw .9s steps(1) infinite}
 @keyframes omSw{0%{opacity:1}50%{opacity:0}}@keyframes omBob{to{transform:translateY(-2px) rotate(4deg)}}
 @media (max-width:760px){.omWrap{grid-template-columns:1fr;height:auto}#omMap{height:60vh}}
 .rushf{display:inline-block;background:rgba(255,59,78,.18);color:#ff8a94;font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
