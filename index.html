@@ -46,7 +46,7 @@ h1{margin:0;font-size:26px;line-height:1.1} h1 span{color:var(--orange)}
 .chip.nc{background:rgba(168,161,217,.16);color:#cfc8ff;border:1px dashed rgba(207,200,255,.5)}
 .chip.on{background:rgba(255,138,61,.18);color:var(--orange)} .chip.dn{background:rgba(79,209,139,.16);color:var(--green)}
 .chip.sv{background:rgba(46,230,201,.16);color:#2ee6c9}
-.tabs{display:flex;gap:8px;margin:0 0 14px} .tabs button{flex:0 0 auto;border:0;border-radius:12px;padding:10px 18px;font-weight:700;cursor:pointer;background:var(--s1);color:var(--muted);border:1px solid var(--line)}
+.tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap} .tabs button{flex:0 0 auto;border:0;border-radius:12px;padding:10px 18px;font-weight:700;cursor:pointer;background:var(--s1);color:var(--muted);border:1px solid var(--line)}
 .tabs button.on{background:var(--s3);color:var(--text);border-color:var(--orange)}
 .stop{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)} .stop:first-child{border-top:0}
 .stop .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--s3);color:var(--gold)}
@@ -82,6 +82,7 @@ textarea.in{min-height:80px;resize:vertical}
 #pinIn{text-align:center;font-size:26px;letter-spacing:8px}
 #err{display:none;margin:12px 0;padding:12px;border-radius:12px;background:#3a0f1a;border:1px solid var(--red);color:#ffd0d5;font-size:14px;white-space:pre-wrap}
 @media (max-width:760px){
+  .tabs button{padding:8px 12px;font-size:14px;flex:1 1 auto}
   h1{font-size:21px} header svg{width:40px;height:40px} header .grow{flex:1 1 calc(100% - 60px)} header .btn{flex:1}
   .stat{flex:1;padding:8px 10px} .stat b{font-size:19px} .stat span{font-size:12px} .bar .btn.or{width:100%}
   .row{grid-template-columns:1fr auto;gap:4px 10px}
