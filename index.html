@@ -305,7 +305,7 @@ C736.15 1011.32 736.02 1006.1 734.5 1001Z"/></svg>
     <button class="btn ghost sm" onclick="lock('Locked. Enter the PIN to unlock.')">🔒 Lock App</button>
   </header>
   <div id="err"></div>
-  <div class="tabs"><button id="tabC" class="on" onclick="setTab('c')">Customers</button><button id="tabR" onclick="setTab('r')">🚚 Route</button><button id="tabD" onclick="setTab('d')">🧾 Daily Report</button><button id="tabT" onclick="setTab('t')">⏱ Time</button></div>
+  <div class="tabs"><button id="tabC" class="on" onclick="setTab('c')">Customers</button><button id="tabD" onclick="setTab('d')">🧾 Daily Report</button><button id="tabT" onclick="setTab('t')">⏱ Time</button></div>
   <div id="timeView" style="display:none"></div>
   <div id="routeView" style="display:none"></div>
   <div id="repView" style="display:none"><div class="drp-ctl"><b>Day</b><input type="date" id="rDay" onchange="RDAY=this.value;render()">
@@ -316,8 +316,8 @@ C736.15 1011.32 736.02 1006.1 734.5 1001Z"/></svg>
     <input id="q" class="search" placeholder="Who called? Search name, phone or street…" autocomplete="off" oninput="Q=this.value;render()">
     <button class="btn or" onclick="openForm()">+ New customer</button>
   </div>
-  <div class="bar"><div class="seg" id="seg"></div></div>
-  <div class="list" id="list"><div class="empty">Loading…</div></div>
+  <div class="cmWrap"><div class="cmMap" id="cmMap"><div id="mapView"></div><button class="cmFull" id="cmFull" onclick="cmFull()" title="Full screen map">⛶</button></div>
+  <div class="cmCol"><div class="bar"><div class="seg" id="seg"></div></div><div id="rtStrip"></div><div class="list" id="list"><div class="empty">Loading…</div></div></div></div>
   </div>
 </div>
 <div class="veil" id="veil" onclick="if(event.target===this)closeForm()"><div class="panel" id="panel"></div></div>
