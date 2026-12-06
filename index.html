@@ -49,7 +49,7 @@ h1{margin:0;font-size:26px;line-height:1.1} h1 span{color:var(--orange)}
 .omWrap{display:grid;grid-template-columns:1fr 320px;gap:12px;height:calc(100vh - 230px);min-height:520px}
 #omMap{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0d0a26}.omLoad{padding:30px;color:var(--muted);text-align:center}
 .omSide{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:16px;overflow:auto}.omK{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--muted)}.omMut{color:var(--muted);font-size:14px}
-.omRl{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);cursor:pointer}.omRl b{background:#4fc8ff;color:#062030;border-radius:8px;padding:0 7px;font-size:12px}
+.omRl{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);cursor:pointer}.omRl.dn{opacity:.55}.omRl{align-items:flex-start}.omRl b{flex:none;margin-top:2px;background:#4fc8ff;color:#062030;border-radius:8px;padding:0 7px;font-size:12px}
 .omChip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin:8px 6px 0 0;background:var(--s2)}
 .omF{border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-weight:700;font-size:13px;background:var(--s1);color:var(--muted);cursor:pointer}.omF b{color:var(--text);margin-right:4px}.omF.on{border-color:var(--orange);background:var(--s3);color:var(--text)}
 .omTog{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;cursor:pointer;user-select:none;white-space:nowrap}.omTog i{width:38px;height:22px;border-radius:11px;background:#120e30;border:1px solid var(--line);position:relative}.omTog i:after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--muted);transition:.2s}.omTog.on i{background:#4fc8ff}.omTog.on i:after{left:18px;background:#fff}
@@ -288,8 +288,7 @@ C736.15 1011.32 736.02 1006.1 734.5 1001Z"/></svg>
     <button class="btn ghost sm" onclick="lock('Locked. Enter the PIN to unlock.')">🔒 Lock App</button>
   </header>
   <div id="err"></div>
-  <div class="tabs"><button id="tabC" class="on" onclick="setTab('c')">Customers</button><button id="tabR" onclick="setTab('r')">🚚 Current Route</button><button id="tabD" onclick="setTab('d')">🧾 Daily Report</button><button id="tabT" onclick="setTab('t')">⏱ Time</button><button id="tabM" onclick="setTab('m')">🗺 Map</button></div>
-  <div id="mapView" style="display:none"></div>
+  <div class="tabs"><button id="tabC" class="on" onclick="setTab('c')">Customers</button><button id="tabR" onclick="setTab('r')">🚚 Route</button><button id="tabD" onclick="setTab('d')">🧾 Daily Report</button><button id="tabT" onclick="setTab('t')">⏱ Time</button></div>
   <div id="timeView" style="display:none"></div>
   <div id="routeView" style="display:none"></div>
   <div id="repView" style="display:none"><div class="drp-ctl"><b>Day</b><input type="date" id="rDay" onchange="RDAY=this.value;render()">
