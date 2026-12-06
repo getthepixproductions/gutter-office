@@ -46,6 +46,23 @@ h1{margin:0;font-size:26px;line-height:1.1} h1 span{color:var(--orange)}
 .chip.nc{background:rgba(168,161,217,.16);color:#cfc8ff;border:1px dashed rgba(207,200,255,.5)}
 .chip.on{background:rgba(255,138,61,.18);color:var(--orange)} .chip.dn{background:rgba(79,209,139,.16);color:var(--green)}
 .chip.sv{background:rgba(46,230,201,.16);color:#2ee6c9}
+.omWrap{display:grid;grid-template-columns:1fr 320px;gap:12px;height:calc(100vh - 230px);min-height:520px}
+#omMap{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0d0a26}.omLoad{padding:30px;color:var(--muted);text-align:center}
+.omSide{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:16px;overflow:auto}.omK{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--muted)}.omMut{color:var(--muted);font-size:14px}
+.omRl{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);cursor:pointer}.omRl b{background:#4fc8ff;color:#062030;border-radius:8px;padding:0 7px;font-size:12px}
+.omChip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin:8px 6px 0 0;background:var(--s2)}
+.omF{border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-weight:700;font-size:13px;background:var(--s1);color:var(--muted);cursor:pointer}.omF b{color:var(--text);margin-right:4px}.omF.on{border-color:var(--orange);background:var(--s3);color:var(--text)}
+.omTog{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;cursor:pointer;user-select:none;white-space:nowrap}.omTog i{width:38px;height:22px;border-radius:11px;background:#120e30;border:1px solid var(--line);position:relative}.omTog i:after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--muted);transition:.2s}.omTog.on i{background:#4fc8ff}.omTog.on i:after{left:18px;background:#fff}
+.omPin{cursor:pointer}.omIn{position:relative;transform:scale(var(--pz,1))}.omPin.sel .omIn{transform:scale(calc(var(--pz,1)*1.3))}
+.omIc{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#120e30;border:3px solid currentColor;box-shadow:0 0 10px -2px currentColor;position:relative}.omIc svg{width:58%;height:58%}
+.omPin.dwd .omIc{opacity:.55}.omPin.nc .omIc{width:16px;height:16px;border-width:2px;box-shadow:none}.omDot{position:absolute;top:-4px;right:-4px;width:11px;height:11px;border-radius:50%;background:#ff4d5e;border:2px solid #120e30}
+.omNum{position:absolute;bottom:-6px;right:-8px;background:#4fc8ff;color:#062030;font-size:11px;font-weight:800;border-radius:8px;padding:0 5px;border:2px solid #120e30}
+.omLbl{position:absolute;top:30px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;color:#c9c2f5;text-shadow:0 1px 2px #000,0 0 4px #000}
+.omPin.rush .omIc{border-color:#ff3b4e;color:#ff3b4e;box-shadow:0 0 14px -1px #ff3b4e}
+.omRing{position:absolute;left:50%;top:16px;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;border:3px solid #ff3b4e;animation:omRing 1.6s ease-out infinite;pointer-events:none}@keyframes omRing{from{transform:scale(1);opacity:.9}to{transform:scale(2.1);opacity:0}}
+.omFace{position:absolute;left:-13px;top:-15px;width:26px;height:26px;animation:omBob .5s ease-in-out infinite alternate;pointer-events:none;z-index:2}.omFace img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6));animation:omSw .9s steps(1) infinite reverse}.omFace img.f2{animation:omSw .9s steps(1) infinite}
+@keyframes omSw{0%{opacity:1}50%{opacity:0}}@keyframes omBob{to{transform:translateY(-2px) rotate(4deg)}}
+@media (max-width:760px){.omWrap{grid-template-columns:1fr;height:auto}#omMap{height:60vh}}
 .rushf{display:inline-block;background:rgba(255,59,78,.18);color:#ff8a94;font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
 .tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap} .tabs button{flex:0 0 auto;border:0;border-radius:12px;padding:10px 18px;font-weight:700;cursor:pointer;background:var(--s1);color:var(--muted);border:1px solid var(--line)}
 .tabs button.on{background:var(--s3);color:var(--text);border-color:var(--orange)}
@@ -271,7 +288,8 @@ C736.15 1011.32 736.02 1006.1 734.5 1001Z"/></svg>
     <button class="btn ghost sm" onclick="lock('Locked. Enter the PIN to unlock.')">🔒 Lock App</button>
   </header>
   <div id="err"></div>
-  <div class="tabs"><button id="tabC" class="on" onclick="setTab('c')">Customers</button><button id="tabR" onclick="setTab('r')">🚚 Current Route</button><button id="tabD" onclick="setTab('d')">🧾 Daily Report</button><button id="tabT" onclick="setTab('t')">⏱ Time</button></div>
+  <div class="tabs"><button id="tabC" class="on" onclick="setTab('c')">Customers</button><button id="tabR" onclick="setTab('r')">🚚 Current Route</button><button id="tabD" onclick="setTab('d')">🧾 Daily Report</button><button id="tabT" onclick="setTab('t')">⏱ Time</button><button id="tabM" onclick="setTab('m')">🗺 Map</button></div>
+  <div id="mapView" style="display:none"></div>
   <div id="timeView" style="display:none"></div>
   <div id="routeView" style="display:none"></div>
   <div id="repView" style="display:none"><div class="drp-ctl"><b>Day</b><input type="date" id="rDay" onchange="RDAY=this.value;render()">
